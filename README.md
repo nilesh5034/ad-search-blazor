@@ -1,23 +1,26 @@
-# User Search Application - Blazor Server
+# Ad Search - ASP.NET Core MVC with AJAX
 
-A modern, real-time **User Search Web Application** built with **ASP.NET Core 8** and **Blazor Server**. Search for users instantly without any page reloads!
+A modern **Ad Search** web application built with **ASP.NET Core 8 MVC** and **jQuery AJAX**. Search for ads instantly without page reloads!
 
 ## ✨ Features
 
-✅ **Real-Time Search** - Results update as you type (no page reload)  
-✅ **Search by Multiple Fields** - Username, full name, or email  
-✅ **User Details** - View username, email, city, and status  
-✅ **Active/Inactive Status** - See which users are active  
+✅ **Real-Time AJAX Search** - Results appear instantly when you click search  
+✅ **Search Ads** - Find advertisements by title, description, or category  
+✅ **Seller Profiles** - View seller information and their posted ads in a modal  
+✅ **No Page Reloads** - Smooth, modern user experience  
+✅ **jQuery Integration** - Easy-to-understand JavaScript code  
+✅ **Loading Spinners** - Shows progress while searching  
 ✅ **Responsive Design** - Works on desktop and mobile  
-✅ **Smooth Animations** - Beautiful fade-in effects  
-✅ **No JavaScript Required** - 100% C# and Blazor  
+✅ **Bootstrap UI** - Professional and modern interface  
 
 ## 🛠️ Technologies Used
 
-- **ASP.NET Core 8**
-- **Blazor Server**
+- **ASP.NET Core 8 MVC**
 - **C#**
+- **jQuery 3.6**
 - **Bootstrap 5**
+- **Razor Views**
+- **AJAX (Async JavaScript & XML)**
 - **HTML/CSS**
 
 ## 📋 Prerequisites
@@ -31,8 +34,8 @@ A modern, real-time **User Search Web Application** built with **ASP.NET Core 8*
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/nilesh5034/user-search-blazor.git
-cd user-search-blazor
+git clone https://github.com/nilesh5034/ad-search-blazor.git
+cd ad-search-blazor
 ```
 
 ### 2. Restore NuGet Packages
@@ -56,132 +59,176 @@ Navigate to: `https://localhost:5001`
 ## 📁 Project Structure
 
 ```
-UserSearchBlazor/
-├── Components/
-│   ├── Layout/
-│   │   └── Layout.razor          # Main layout with navbar
-│   ├── Pages/
-│   │   ├── Home.razor            # User search page
-│   │   └── Error.razor           # Error page
-│   ├── App.razor                 # Root component
-│   └── Routes.razor              # Route definitions
+AdSearchUserMVC/
+├── Controllers/
+│   └── HomeController.cs          # All routes & AJAX endpoints
 ├── Models/
-│   └── User.cs                   # User data model
+│   ├── Ad.cs                      # Ad model
+│   └── User.cs                    # User model
 ├── Services/
-│   └── UserService.cs            # User search logic
+│   ├── AdService.cs               # Ad business logic
+│   └── UserService.cs             # User business logic
+├── Views/
+│   ├── Home/
+│   │   ├── Index.cshtml           # Main ad search page
+│   │   └── Error.cshtml           # Error page
+│   └── Shared/
+│       └── _Layout.cshtml         # Master layout
 ├── wwwroot/
-│   └── css/
-│       └── app.css               # Custom styles
-├── Program.cs                    # Application startup
-├── appsettings.json              # Configuration
-└── README.md                     # Documentation
+│   ├── css/
+│   │   └── site.css               # Custom styles
+│   └── js/
+│       └── search.js              # jQuery AJAX search logic
+├── Program.cs                     # Application startup
+├── appsettings.json               # Configuration
+└── README.md                      # Documentation
 ```
 
-## 🎯 How It Works
+## 🔍 AJAX API Endpoints
 
-### Real-Time Search
-The search happens **instantly** as you type without any page reload:
-
-1. User types in the search box
-2. `OnSearchInput` event fires
-3. `UserService.SearchUsers()` is called
-4. Results update on the page immediately
-5. No network delay or page refresh
-
-### Search Fields
-You can search by:
-- **Username** - e.g., "john_doe"
-- **Full Name** - e.g., "John Doe"
-- **Email** - e.g., "john@example.com"
-
-## 📊 Sample Users
-
-The application comes with 10 sample users:
-
-| Username | Full Name | City | Status |
-|----------|-----------|------|--------|
-| john_doe | John Doe | New York | Active |
-| sarah_smith | Sarah Smith | Los Angeles | Active |
-| mike_johnson | Mike Johnson | Chicago | Active |
-| emily_wilson | Emily Wilson | Houston | Inactive |
-| alex_brown | Alex Brown | Phoenix | Active |
-| jessica_davis | Jessica Davis | Philadelphia | Active |
-| david_miller | David Miller | San Antonio | Active |
-| lisa_anderson | Lisa Anderson | San Diego | Inactive |
-| chris_taylor | Chris Taylor | Dallas | Active |
-| amanda_thomas | Amanda Thomas | San Jose | Active |
-
-## 🔧 Key Components
-
-### UserService.cs
-
-```csharp
-public IEnumerable<User> SearchUsers(string? searchTerm = null)
+### Search Ads (AJAX)
+```
+GET /Home/SearchAdsAjax?searchTerm=laptop
+```
+**Response:**
+```json
 {
-    if (string.IsNullOrWhiteSpace(searchTerm))
-        return new List<User>();
-
-    searchTerm = searchTerm.ToLowerInvariant();
-    return _users
-        .Where(u => u.Username.ToLower().Contains(searchTerm) 
-                 || u.FullName.ToLower().Contains(searchTerm)
-                 || u.Email.ToLower().Contains(searchTerm))
-        .OrderByDescending(u => u.CreatedDate)
-        .ToList();
+  "success": true,
+  "count": 1,
+  "searchTerm": "laptop",
+  "data": [
+    {
+      "id": 3,
+      "title": "Laptop Computer",
+      "description": "Dell XPS 13, Intel i7, 16GB RAM",
+      "price": 800,
+      "category": "Electronics",
+      "userId": 3,
+      "createdDate": "2024-01-15T00:00:00"
+    }
+  ]
 }
 ```
 
-### User Model
-
-```csharp
-public class User
+### Get Seller Details (AJAX)
+```
+GET /Home/GetUserDetailsAjax?id=3
+```
+**Response:**
+```json
 {
-    public int Id { get; set; }
-    public string Username { get; set; }
-    public string Email { get; set; }
-    public string FullName { get; set; }
-    public string City { get; set; }
-    public DateTime CreatedDate { get; set; }
-    public bool IsActive { get; set; }
+  "success": true,
+  "data": {
+    "user": {
+      "id": 3,
+      "username": "mike_johnson",
+      "fullName": "Mike Johnson",
+      "email": "mike@example.com",
+      "city": "Chicago",
+      "createdDate": "2024-01-01T00:00:00",
+      "isActive": true
+    },
+    "ads": [
+      {
+        "id": 3,
+        "title": "Laptop Computer",
+        "description": "Dell XPS 13, Intel i7, 16GB RAM",
+        "price": 800,
+        "category": "Electronics",
+        "createdDate": "2024-01-15T00:00:00"
+      }
+    ]
+  }
 }
 ```
 
-## 🎨 Customization
+## 🎨 Pages & Features
 
-### Add More Users
+### Home Page (`/`)
+- Search box for ads
+- Real-time AJAX search
+- Instant results without page reload
+- Click "View Seller" to see seller profile in modal
 
-Edit `Services/UserService.cs` and add to the `_users` list:
+### Search Results
+Ads are displayed in cards with:
+- **Title** - The name of the item
+- **Description** - Details about the item
+- **Category** - Type of item (Electronics, Sports, etc.)
+- **Price** - Item price in USD
+- **Posted Date** - When the ad was posted
+- **View Seller Button** - Click to see seller details
+
+### Seller Details Modal
+- Opens when you click "View Seller"
+- Shows complete seller information:
+  - Full name and username
+  - Email address
+  - City
+  - Member since date
+  - Active/Inactive status
+- Displays all ads posted by the seller
+- No page reload needed
+
+## 📊 Sample Ads
+
+| Title | Description | Price | Category | Seller |
+|-------|-------------|-------|----------|--------|
+| Used Bicycle | Mountain bike in excellent condition | $300 | Sports | john_doe |
+| Vintage Guitar | Beautiful acoustic guitar with great sound | $450 | Music | sarah_smith |
+| Laptop Computer | Dell XPS 13, Intel i7, 16GB RAM | $800 | Electronics | mike_johnson |
+| Leather Sofa | 3-seater brown leather sofa | $600 | Furniture | emily_wilson |
+| iPhone 13 | iPhone 13 Pro Max, 256GB, Space Gray | $900 | Electronics | alex_brown |
+| Running Shoes | Nike Air Max running shoes, size 10 | $120 | Sports | jessica_davis |
+
+## 🎯 How to Use
+
+1. **Open the application** at `https://localhost:5001`
+2. **Type a search term** in the search box (e.g., "laptop", "bike", "electronics")
+3. **Click "Search" button** or press Enter
+4. **Results appear instantly** without page reload
+5. **Click "View Seller"** to see seller details and all their ads in a modal
+6. **Close the modal** and search for more ads
+
+## 🔧 Customization
+
+### Add More Ads
+Edit `Services/AdService.cs` and add to the `_ads` list:
 
 ```csharp
-new User 
+new Ad 
 { 
-    Id = 11, 
-    Username = "new_user", 
-    Email = "newuser@example.com",
-    FullName = "New User",
-    City = "Your City",
-    CreatedDate = DateTime.Now,
-    IsActive = true
+    Id = 7, 
+    Title = "Your Item", 
+    Description = "Item description",
+    Price = 150,
+    Category = "Your Category",
+    UserId = 1,
+    CreatedDate = DateTime.Now
 }
 ```
 
-### Customize Styling
+### Add More Sellers
+Edit `Services/UserService.cs` and add to the `_users` list.
 
-Modify `wwwroot/css/app.css` to change colors, fonts, and animations.
+### Change Styling
+Modify `wwwroot/css/site.css` for custom appearance.
 
-### Change Search Behavior
-
-Edit the `SearchUsers()` method in `UserService.cs` to customize search logic.
+### Change AJAX Behavior
+Modify `wwwroot/js/search.js` to customize search logic.
 
 ## 🚀 Future Enhancements
 
 - [ ] Database integration (SQL Server / PostgreSQL)
-- [ ] User details page
-- [ ] Advanced filtering (by city, status, date range)
+- [ ] User authentication & registration
+- [ ] Post new ads feature
+- [ ] Image uploads for ads
+- [ ] Advanced filtering options (price range, category filters)
 - [ ] Pagination for large result sets
-- [ ] Export search results to CSV
-- [ ] User profile pictures
-- [ ] Favorites/Bookmarks
+- [ ] Favorites/Watchlist
+- [ ] Messaging system between buyers and sellers
+- [ ] Ad ratings and reviews
+- [ ] Search history
 
 ## 📝 License
 
@@ -193,11 +240,11 @@ This project is open source and available under the MIT License.
 
 ## 🤝 Contributing
 
-Contributions are welcome! Feel free to open an issue or submit a pull request.
+Contributions are welcome! Please feel free to submit a Pull Request.
 
 ## 📞 Support
 
-If you have questions or need help, please open an issue on GitHub.
+If you have questions or need help, please open an issue.
 
 ---
 

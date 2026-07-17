@@ -1,4 +1,4 @@
-namespace UserSearchBlazor.Models
+namespace AdSearchUserMVC.Models
 {
     public class User
     {
