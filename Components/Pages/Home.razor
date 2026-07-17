@@ -1,0 +1,106 @@
+@page "/"
+@using UserSearchBlazor.Services
+@using UserSearchBlazor.Models
+@inject UserService UserService
+
+<PageTitle>User Search - Home</PageTitle>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-gradient text-white py-4">
+                    <h2 class="mb-0">🔍 Search Users</h2>
+                    <p class="text-light mb-0 mt-2">Type a username to find users instantly</p>
+                </div>
+                <div class="card-body p-5">
+                    <!-- Search Input -->
+                    <div class="mb-4">
+                        <input type="text" 
+                               class="form-control form-control-lg search-input" 
+                               placeholder="Search by username, name, or email..." 
+                               @bind="searchTerm" 
+                               @oninput="OnSearchInput" 
+                               autocomplete="off" />
+                    </div>
+
+                    <!-- Results Count -->
+                    @if (!string.IsNullOrWhiteSpace(searchTerm))
+                    {
+                        <div class="alert alert-info d-flex align-items-center" role="alert">
+                            <span class="badge bg-info me-2">@results.Count()</span>
+                            <span>@(results.Count() == 1 ? "user found" : "users found")</span>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-secondary d-flex align-items-center" role="alert">
+                            <span>👉 Start typing to search for users</span>
+                        </div>
+                    }
+
+                    <!-- Users Results -->
+                    @if (results.Any())
+                    {
+                        <div class="results-container">
+                            @foreach (var user in results)
+                            {
+                                <div class="user-card p-3 mb-3 border rounded-3 transition">
+                                    <div class="row align-items-center">
+                                        <div class="col-md-8">
+                                            <h5 class="mb-2">
+                                                <span class="username-badge">@user.Username</span>
+                                            </h5>
+                                            <p class="mb-1 text-muted">
+                                                <strong>Full Name:</strong> @user.FullName
+                                            </p>
+                                            <p class="mb-1 text-muted">
+                                                <strong>Email:</strong> <a href="mailto:@user.Email">@user.Email</a>
+                                            </p>
+                                            <p class="mb-1 text-muted">
+                                                <strong>City:</strong> @user.City
+                                            </p>
+                                        </div>
+                                        <div class="col-md-4 text-md-end">
+                                            <div class="mb-2">
+                                                @if (user.IsActive)
+                                                {
+                                                    <span class="badge bg-success">Active</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-secondary">Inactive</span>
+                                                }
+                                            </div>
+                                            <p class="text-muted small mb-0">
+                                                Joined: @user.CreatedDate.ToString("MMM dd, yyyy")
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else if (!string.IsNullOrWhiteSpace(searchTerm))
+                    {
+                        <div class="alert alert-warning text-center py-5" role="alert">
+                            <h5>😔 No users found</h5>
+                            <p>Try searching with a different username or email</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private string searchTerm = string.Empty;
+    private IEnumerable<User> results = new List<User>();
+
+    private void OnSearchInput(ChangeEventArgs e)
+    {
+        searchTerm = e.Value?.ToString() ?? string.Empty;
+        results = UserService.SearchUsers(searchTerm);
+    }
+}

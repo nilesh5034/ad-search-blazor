@@ -1,0 +1,115 @@
+html, body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+}
+
+.page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+}
+
+footer {
+    margin-top: auto;
+}
+
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+.card {
+    border-radius: 12px;
+    border: none;
+}
+
+.bg-gradient {
+    background: linear-gradient(135deg, #1f3a5f 0%, #2d5a8c 100%);
+}
+
+.search-input {
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.search-input:focus {
+    border-color: #1f3a5f;
+    box-shadow: 0 0 0 0.2rem rgba(31, 58, 95, 0.15);
+    outline: none;
+}
+
+.user-card {
+    background-color: #ffffff;
+    border: 1px solid #e9ecef !important;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.user-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+    border-color: #1f3a5f !important;
+}
+
+.transition {
+    transition: all 0.3s ease;
+}
+
+.username-badge {
+    background-color: #1f3a5f;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.results-container {
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.alert {
+    border-radius: 8px;
+    border: none;
+}
+
+.badge {
+    font-weight: 500;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+}
+
+a {
+    color: #1f3a5f;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+    .col-md-4,
+    .text-md-end {
+        margin-top: 1rem;
+        text-align: left !important;
+    }
+}
